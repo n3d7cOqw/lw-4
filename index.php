@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'create') {
-    $newSlug = $_POST['new_page'] ?? '';
+    $newSlug = trim($_POST['new_page']) ?? '';
     $initialText = $_POST['new_content'] ?? '';
 
     if ($newSlug === '') {
